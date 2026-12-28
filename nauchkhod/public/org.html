@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои лаборатории · Научход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Научход — на главную">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21 L15 8 L21 21" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+      Научход
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="labs.html" data-pages="labs.html lab.html lab-new.html org.html">Лаборатории</a>
+      <a href="mentors.html" data-pages="mentors.html chats.html chat.html">Наставники</a>
+      <a href="projects.html" data-pages="projects.html project.html project-new.html">Проекты</a>
+      <a href="credit.html" data-pages="credit.html">Социальный зачёт</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <div>
+      <div class="eyebrow">LabSharing · Кабинет организации</div>
+      <h1 style="margin-top:8px">Мои лаборатории</h1>
+      <p>Здесь приходят заявки на время в ваших лабораториях. Примите или отклоните новую заявку. Принятую заявку можно отозвать, если время стало недоступно.</p>
+    </div>
+    <a class="btn accent" href="lab-new.html">+ Добавить лабораторию</a>
+  </div>
+  <div class="wrap section stack">
+    <div class="sheet stack">
+      <h2>Статистика</h2>
+      <div class="tiles" id="totals"></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Лаборатория</th><th>Заявок</th><th>Новых</th><th>Принято</th><th>Отклонено</th><th>Отозвано</th><th>Всё хорошо</th><th>Опоздали</th><th>Не пришли</th><th>Поломки</th></tr></thead>
+        <tbody id="labStats"></tbody>
+      </table></div>
+    </div>
+    <div class="grid" id="labs"></div>
+    <div class="sheet stack">
+      <div class="row between"><h2>Участники лабораторий</h2><select id="participantLab" aria-label="Лаборатория"><option value="">Все лаборатории</option></select></div>
+      <p class="small muted">Список формируется из одобренных заявок. Отклонённые, отозванные заявки и отмеченные неявки в него не входят.</p>
+      <div class="stack" id="labParticipants"></div>
+    </div>
+    <div class="sheet stack">
+      <div class="row between">
+        <h2>Заявки</h2>
+        <div class="toolbar" id="tabs" role="group" aria-label="Статус заявок" style="margin:0"></div>
+      </div>
+      <div class="stack" id="bookings"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Научход</b> — бесплатный веб-сервис для школьников и студентов.</div>
+    <div>Социальный заказчик: кафедры и лаборатории МАИ, Добро.Центр МАИ.</div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/org.js"></script>
+</body>
+</html>

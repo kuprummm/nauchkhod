@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лаборатории · Научход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Научход — на главную">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21 L15 8 L21 21" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+      Научход
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="labs.html" data-pages="labs.html lab.html lab-new.html org.html">Лаборатории</a>
+      <a href="mentors.html" data-pages="mentors.html chats.html chat.html">Наставники</a>
+      <a href="projects.html" data-pages="projects.html project.html project-new.html">Проекты</a>
+      <a href="credit.html" data-pages="credit.html">Социальный зачёт</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <div>
+      <div class="eyebrow">Модуль 01 · LabSharing</div>
+      <h1 style="margin-top:8px">Каталог оборудования и лабораторий</h1>
+      <p>Выберите лабораторию, прочитайте правила техники безопасности и отправьте заявку на свободное время. Организация-владелец рассмотрит её и подтвердит. Для школьников и студентов это бесплатно (социальная квота).</p>
+    </div>
+    <div class="row" id="orgActions" hidden>
+      <a class="btn ghost" href="org.html">Мои лаборатории</a>
+      <a class="btn accent" href="lab-new.html">+ Добавить лабораторию</a>
+    </div>
+    <div class="stamp" aria-hidden="true" id="labsStamp"><span>Лист</span><span>01</span><span>Модуль</span><span>LabSharing</span><span>Слот</span><span>2 ч</span></div>
+  </div>
+  <div class="wrap section">
+    <div class="toolbar" id="dirs" role="group" aria-label="Направление"></div>
+    <div class="toolbar">
+      <input class="input search" id="q" type="search" placeholder="Поиск прибора: осциллограф, 3D-принтер, микроскоп…" aria-label="Поиск прибора">
+    </div>
+    <div class="grid" id="labs"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Научход</b> — бесплатный веб-сервис для школьников и студентов.</div>
+    <div>Социальный заказчик: кафедры и лаборатории МАИ, Добро.Центр МАИ.</div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/labs.js"></script>
+</body>
+</html>

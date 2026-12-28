@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Научход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Научход — на главную">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21 L15 8 L21 21" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+      Научход
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="labs.html" data-pages="labs.html lab.html lab-new.html org.html">Лаборатории</a>
+      <a href="mentors.html" data-pages="mentors.html chats.html chat.html">Наставники</a>
+      <a href="projects.html" data-pages="projects.html project.html project-new.html">Проекты</a>
+      <a href="credit.html" data-pages="credit.html">Социальный зачёт</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Бесплатно для школьников и студентов</div>
+        <h1 style="margin-top:12px">Место, наставник и&nbsp;команда для&nbsp;твоего <em>научного проекта</em></h1>
+        <p class="lead">Хочешь собрать прибор, написать научную работу или запустить стартап? В «Научходе» можно записаться в лабораторию на свободное время, найти научного наставника и показать свой проект тем, кто готов помочь.</p>
+        <div class="cta" id="heroCta">
+          <a class="btn accent" href="register.html">Зарегистрироваться</a>
+          <a class="btn ghost" href="labs.html">Смотреть лаборатории</a>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="modules">
+        <a href="labs.html"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg></span><span><b>LabSharing</b><small>Оборудование и лаборатории со свободными слотами</small></span><span class="n">01</span></a>
+        <a href="mentors.html"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></svg></span><span><b>SciMentoring</b><small>Наставники по направлениям, чат и встречи</small></span><span class="n">02</span></a>
+        <a href="projects.html"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg></span><span><b>ProjectHub</b><small>Витрина проектов и поиск единомышленников</small></span><span class="n">03</span></a>
+        <a href="credit.html"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Social Credit</b><small>Учёт часов наставничества для портфолио</small></span><span class="n">04</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div class="row between" style="margin-bottom:16px">
+      <h2>Новые проекты</h2>
+      <a class="btn ghost small" href="projects.html">Все проекты</a>
+    </div>
+    <div class="grid" id="latest"></div>
+  </div>
+
+  <div class="wrap section">
+    <div class="sheet">
+      <div class="eyebrow">Целевые группы</div>
+      <h2 style="margin-top:8px">Для кого «Научход»</h2>
+      <div class="aud">
+        <div><span class="mono">Благополучатели 1</span><h3>Школьники 8–11 классов</h3><p class="muted">Школы, лицеи и инженерные классы. В первую очередь ребята из семей, у которых нет возможности купить оборудование для научных и робототехнических проектов.</p></div>
+        <div><span class="mono">Благополучатели 2</span><h3>Студенты 1–2 курсов</h3><p class="muted">Бакалавриат и специалитет технических вузов: оборудование и экспертная поддержка для исследований, экспериментов и инженерных проектов.</p></div>
+        <div><span class="mono">Наставники</span><h3>Старшекурсники, магистранты, аспиранты</h3><p class="muted">Развивают навыки научно-педагогического руководства и получают подтверждение добровольческой деятельности.</p></div>
+        <div><span class="mono">Партнёры</span><h3>Кафедры, лаборатории, СКБ, ЦКП</h3><p class="muted">Поставщики инфраструктуры: образовательные и коммерческие организации, центры коллективного пользования.</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Научход</b> — бесплатный веб-сервис для школьников и студентов.</div>
+    <div>Социальный заказчик: кафедры и лаборатории МАИ, Добро.Центр МАИ.</div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лаборатория · Научход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Научход — на главную">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21 L15 8 L21 21" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+      Научход
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="labs.html" data-pages="labs.html lab.html lab-new.html org.html">Лаборатории</a>
+      <a href="mentors.html" data-pages="mentors.html chats.html chat.html">Наставники</a>
+      <a href="projects.html" data-pages="projects.html project.html project-new.html">Проекты</a>
+      <a href="credit.html" data-pages="credit.html">Социальный зачёт</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <div>
+      <a class="small muted" href="labs.html">← Все лаборатории</a>
+      <div class="eyebrow" style="margin-top:12px" id="dir"></div>
+      <h1 style="margin-top:8px" id="name">Загрузка…</h1>
+      <p id="org"></p><p class="small muted" id="address"></p>
+    </div>
+  </div>
+  <div class="wrap section two-col">
+    <div class="stack">
+      <div class="sheet stack">
+        <div class="row between">
+          <h2>Расписание</h2>
+          <div class="legend"><span><i style="background:var(--free)"></i>свободно</span><span><i style="background:var(--busy-ink)"></i>занято</span><span><i style="background:var(--warn-bg);outline:1px dashed var(--accent)"></i>ваша заявка ждёт</span><span><i style="background:var(--accent)"></i>ваша заявка принята</span></div>
+        </div>
+        <p class="small muted" id="calHint">Нажмите на свободный слот, чтобы отправить заявку. Слот длится 2 часа. Заявку рассматривает организация-владелец лаборатории.</p>
+        <div class="alert info" id="ownerNote" hidden>Это ваша лаборатория. Заявки на неё принимайте и отзывайте в разделе <a href="org.html">«Мои лаборатории»</a>.</div>
+        <div class="cal" id="cal"></div>
+      </div>
+      <div class="sheet" id="bookBox" hidden>
+        <form class="form" id="bookForm">
+          <div><div class="eyebrow">Заявка на время</div><h3 style="margin-top:6px" id="bookWhen"></h3></div>
+          <div class="field">
+            <label for="purpose">Тема исследования и план работы</label>
+            <textarea id="purpose" rows="3" required minlength="10" maxlength="1000" placeholder="Например: исследовать точность датчика температуры и сравнить результаты измерений"></textarea>
+          </div>
+          <div class="field"><label for="project">Связать со своим проектом</label><select id="project"><option value="">Без привязки к проекту</option></select><span class="hint">Организация увидит ваш профиль, достижения, проекты и тему исследования.</span></div>
+          <div class="alert ok mono" id="price"></div>
+          <label class="check"><input type="checkbox" id="safetyOk"> <span>Я прочитал(а) правила техники безопасности лаборатории</span></label>
+          <div id="bookAlert" hidden></div>
+          <div class="row">
+            <button class="btn accent" type="submit">Отправить заявку</button>
+            <button class="btn ghost" type="button" id="bookCancel">Отмена</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="sheet stack">
+        <h2>Оборудование</h2>
+        <p class="muted small" id="desc"></p>
+        <ul class="equip" id="equip"></ul>
+      </div>
+      <div class="safety">
+        <b>Правила техники безопасности</b>
+        <ol id="safety"></ol>
+      </div>
+      <div class="sheet small" id="priceInfo"></div>
+      <div class="sheet stack" id="participantsBox" hidden><h2>Участники лаборатории</h2><p class="small muted">Участники с одобренными заявками. Список виден только вашей организации.</p><div class="stack" id="participants"></div></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Научход</b> — бесплатный веб-сервис для школьников и студентов.</div>
+    <div>Социальный заказчик: кафедры и лаборатории МАИ, Добро.Центр МАИ.</div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/lab.js"></script>
+</body>
+</html>

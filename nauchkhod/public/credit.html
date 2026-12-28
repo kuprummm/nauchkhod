@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Социальный зачёт · Научход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Научход — на главную">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21 L15 8 L21 21" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+      Научход
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="labs.html" data-pages="labs.html lab.html lab-new.html org.html">Лаборатории</a>
+      <a href="mentors.html" data-pages="mentors.html chats.html chat.html">Наставники</a>
+      <a href="projects.html" data-pages="projects.html project.html project-new.html">Проекты</a>
+      <a href="credit.html" data-pages="credit.html">Социальный зачёт</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <div>
+      <div class="eyebrow">Модуль 04 · Social Credit</div>
+      <h1 style="margin-top:8px">Учёт волонтёрской активности</h1>
+      <p>Каждая консультация и час наставничества фиксируются. Выписку можно перенести в портфолио на <a href="https://dobro.ru" target="_blank" rel="noopener">Добро.РФ</a> и использовать как подтверждение общественно полезной деятельности при поступлении в магистратуру и аспирантуру.</p>
+    </div>
+    <div class="stamp" aria-hidden="true"><span>Лист</span><span>04</span><span>Модуль</span><span>Social Credit</span><span>Ед. изм.</span><span>ч</span></div>
+  </div>
+  <div class="wrap section" id="guest" hidden>
+    <div class="empty">Войдите, чтобы увидеть свои часы. <a href="login.html?next=credit.html">Войти</a></div>
+  </div>
+  <div class="wrap section two-col" id="mentorView" hidden>
+    <div class="stack">
+      <div class="tbl"><table>
+        <thead><tr><th>Дата</th><th>Подопечный</th><th>Формат</th><th>Часы</th><th>Тема</th><th>Статус</th></tr></thead>
+        <tbody id="mentorRows"></tbody>
+      </table></div>
+    </div>
+    <div class="stack">
+      <div class="sheet gauge">
+        <span class="mono muted">Подтверждено</span>
+        <div><b id="total">0</b> <span class="muted">ч наставничества</span></div>
+        <div class="bar" aria-hidden="true"><i id="bar" style="width:0"></i></div>
+        <span class="small muted" id="goal"></span>
+        <a class="btn" href="/api/credit/export.csv">Скачать выписку (CSV)</a>
+      </div>
+      <div class="sheet">
+        <form class="form" id="addForm">
+          <h3>Добавить занятие</h3>
+          <div class="field"><label for="mentee">Подопечный</label><select id="mentee"></select></div>
+          <div class="field"><label for="day">Дата</label><input id="day" type="date" required></div>
+          <div class="row">
+            <div class="field" style="flex:1"><label for="format">Формат</label><select id="format"><option>Очно</option><option>Онлайн</option></select></div>
+            <div class="field" style="width:100px"><label for="hours">Часы</label><input id="hours" type="number" min="0.5" max="8" step="0.5" value="1.5"></div>
+          </div>
+          <div class="field"><label for="note">Тема</label><input id="note"></div>
+          <div id="addAlert" hidden></div>
+          <button class="btn small" type="submit">Добавить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="wrap section" id="menteeView" hidden>
+    <p class="muted" style="margin-bottom:14px">Здесь наставники записывают занятия с вами. Подтвердите те, что действительно прошли: так часы засчитаются наставнику.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Дата</th><th>Наставник</th><th>Формат</th><th>Часы</th><th>Тема</th><th>Статус</th></tr></thead>
+      <tbody id="menteeRows"></tbody>
+    </table></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Научход</b> — бесплатный веб-сервис для школьников и студентов.</div>
+    <div>Социальный заказчик: кафедры и лаборатории МАИ, Добро.Центр МАИ.</div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/credit.js"></script>
+</body>
+</html>

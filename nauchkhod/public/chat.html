@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Чат · Научход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Научход — на главную">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21 L15 8 L21 21" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+      Научход
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="labs.html" data-pages="labs.html lab.html lab-new.html org.html">Лаборатории</a>
+      <a href="mentors.html" data-pages="mentors.html chats.html chat.html">Наставники</a>
+      <a href="projects.html" data-pages="projects.html project.html project-new.html">Проекты</a>
+      <a href="credit.html" data-pages="credit.html">Социальный зачёт</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" style="padding-top:24px">
+    <a class="small muted" href="chats.html">← Все сообщения</a>
+  </div>
+  <div class="wrap section two-col">
+    <div class="sheet chat-window">
+      <div class="chat-head"><h3 id="chatTitle">Загрузка…</h3><p class="small muted" id="chatSub"></p></div>
+      <div class="chat-msgs" id="msgs" aria-live="polite"></div>
+      <form class="chat-form" id="sendForm">
+        <input class="input" id="text" placeholder="Сообщение…" autocomplete="off" aria-label="Сообщение">
+        <button class="btn" type="submit">Отправить</button>
+      </form>
+    </div>
+    <div class="sheet" id="creditBox" hidden>
+      <form class="form" id="creditForm">
+        <div><div class="eyebrow">Social Credit</div><h3 style="margin-top:6px">Записать проведённое занятие</h3></div>
+        <p class="small muted">Часы попадут в ваш учёт после подтверждения подопечным.</p>
+        <div class="field"><label for="cDay">Дата</label><input id="cDay" type="date" required></div>
+        <div class="field"><label for="cFormat">Формат</label><select id="cFormat"><option>Очно</option><option>Онлайн</option></select></div>
+        <div class="field"><label for="cHours">Часы</label><input id="cHours" type="number" min="0.5" max="8" step="0.5" value="1.5" required></div>
+        <div class="field"><label for="cNote">Тема занятия</label><input id="cNote" placeholder="Разбор схемы, подготовка к защите…"></div>
+        <div id="creditAlert" hidden></div>
+        <button class="btn" type="submit">Записать</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Научход</b> — бесплатный веб-сервис для школьников и студентов.</div>
+    <div>Социальный заказчик: кафедры и лаборатории МАИ, Добро.Центр МАИ.</div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

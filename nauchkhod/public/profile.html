@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет · Научход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Научход — на главную">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21 L15 8 L21 21" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+      Научход
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="labs.html" data-pages="labs.html lab.html lab-new.html org.html">Лаборатории</a>
+      <a href="mentors.html" data-pages="mentors.html chats.html chat.html">Наставники</a>
+      <a href="projects.html" data-pages="projects.html project.html project-new.html">Проекты</a>
+      <a href="credit.html" data-pages="credit.html">Социальный зачёт</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <div>
+      <div class="eyebrow" id="role">Личный кабинет</div>
+      <h1 style="margin-top:8px" id="hello">Загрузка…</h1>
+      <p id="contactInfo"></p>
+    </div>
+    <a class="btn ghost" id="publicLink" href="#">Как мой профиль видят другие</a>
+  </div>
+  <div class="wrap section two-col">
+    <div class="stack">
+      <div class="sheet stack">
+        <h2>Моя статистика визитов</h2>
+        <div id="myStats"></div>
+      </div>
+      <div class="sheet stack">
+        <h2>Мои заявки в лаборатории</h2>
+        <p class="small muted">Принять, отклонить или отозвать заявку может только организация, которой принадлежит лаборатория. После визита она отмечает, как всё прошло.</p>
+        <div class="tbl"><table><thead><tr><th>Лаборатория</th><th>Дата</th><th>Время</th><th>Стоимость</th><th>Статус</th></tr></thead><tbody id="bookings"></tbody></table></div>
+      </div>
+      <div class="sheet stack">
+        <div class="row between"><h2>Мои проекты</h2><a class="btn small accent" href="project-new.html">+ Новый</a></div>
+        <div class="stack" id="projects"></div>
+      </div>
+    </div>
+    <div class="sheet">
+      <form class="form" id="form">
+        <h2>Профиль исследователя</h2>
+        <p class="small muted">Расскажите об опыте, исследованиях и достижениях. Эти сведения помогают наставникам и лабораториям оценить заявку.</p>
+        <div class="field"><label for="name" id="nameLabel">Имя и фамилия</label><input id="name" required minlength="2" maxlength="100"></div>
+        <div class="field"><label for="city">Город</label><input id="city" maxlength="80" placeholder="Москва"></div>
+        <div class="stack" data-roles="school student mentor">
+          <div class="field"><label for="birth_date">Дата рождения</label><input id="birth_date" type="date"><span class="hint">В публичном профиле показывается только возраст</span></div>
+          <div class="field"><label for="place" id="placeLabel">Школа или вуз</label><input id="place" maxlength="150" placeholder="Школа № 1523, МАИ"></div>
+          <div class="field" data-roles="school student"><label for="grade">Класс или курс</label><input id="grade" maxlength="40" placeholder="9 класс"></div>
+          <div class="field"><label for="organization">Исследовательская организация или команда</label><input id="organization" maxlength="200" placeholder="Лаборатория, научный кружок, проектная команда"></div>
+          <div class="field"><label for="interests">Исследовательские интересы</label><input id="interests" maxlength="500" placeholder="Робототехника, материалы, анализ экспериментальных данных"></div>
+          <div class="field"><label for="achievements">Достижения</label><textarea id="achievements" rows="5" maxlength="5000" placeholder="Публикации, конференции, разработанные прототипы, результаты исследований — каждое достижение с новой строки"></textarea></div>
+          <div class="field"><label for="github_url">GitHub, GitLab или другой репозиторий</label><input id="github_url" type="url" maxlength="500" placeholder="https://github.com/username"></div>
+        </div>
+        <div class="stack" id="mentorFields" data-roles="mentor" hidden>
+          <h3>Научное наставничество</h3>
+          <div class="field"><label for="education">Образование</label><textarea id="education" rows="3" maxlength="2000" placeholder="Вуз, специальность, степень, научная подготовка"></textarea></div>
+          <div class="field"><label for="direction">Направление исследований</label><select id="direction"></select></div>
+          <div class="field"><label for="topics">С чем могу помочь в исследовании</label><textarea id="topics" rows="3" maxlength="1500" placeholder="Постановка эксперимента, анализ данных, проектирование прототипа, научная статья"></textarea></div>
+          <div class="field"><label for="mentoring_experience">Опыт наставничества</label><textarea id="mentoring_experience" rows="4" maxlength="3000" placeholder="Какие исследовательские команды сопровождали и каких результатов достигли"></textarea></div>
+        </div>
+        <div class="stack" data-roles="partner" hidden>
+          <h3>Организация</h3>
+          <div class="field"><label for="address">Адрес</label><input id="address" maxlength="300" placeholder="Город, улица, дом"></div>
+          <div class="field"><label for="resources">Оборудование и ресурсы</label><textarea id="resources" rows="5" maxlength="3000" placeholder="Приборы, помещения, материалы и возможности для исследовательских проектов"></textarea></div>
+          <div class="field"><label for="contact_person">Контактное лицо</label><input id="contact_person" maxlength="100"></div>
+          <div class="field"><label for="website_url">Сайт организации</label><input id="website_url" type="url" maxlength="500" placeholder="https://example.ru"></div>
+          <a class="btn ghost" href="org.html">Лаборатории, заявки и участники</a>
+        </div>
+        <div class="field"><label for="about" id="aboutLabel">О себе</label><textarea id="about" rows="4" maxlength="2000" placeholder="Над чем работаете и что хотите исследовать"></textarea></div>
+        <div class="field"><label for="telegram">Telegram</label><input id="telegram" maxlength="33" placeholder="@nickname"></div>
+        <label class="check"><input type="checkbox" id="show_contacts"> <span>Показывать мои контакты в публичном профиле</span></label>
+        <div id="alert" hidden></div>
+        <button class="btn" type="submit">Сохранить профиль</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Научход</b> — бесплатный веб-сервис для школьников и студентов.</div>
+    <div>Социальный заказчик: кафедры и лаборатории МАИ, Добро.Центр МАИ.</div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

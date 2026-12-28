@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новый проект · Научход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Научход — на главную">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21 L15 8 L21 21" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+      Научход
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="labs.html" data-pages="labs.html lab.html lab-new.html org.html">Лаборатории</a>
+      <a href="mentors.html" data-pages="mentors.html chats.html chat.html">Наставники</a>
+      <a href="projects.html" data-pages="projects.html project.html project-new.html">Проекты</a>
+      <a href="credit.html" data-pages="credit.html">Социальный зачёт</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap narrow" style="max-width:680px;padding-block:36px">
+    <a class="small muted" href="projects.html">← Все проекты</a>
+    <div class="sheet" style="margin-top:12px">
+      <div class="eyebrow">ProjectHub</div>
+      <h1 style="margin:6px 0 18px">Новый проект</h1>
+      <form class="form" id="form" novalidate>
+        <div class="field"><label for="title">Тема проекта</label><input id="title" required maxlength="150" placeholder="Например: метеостанция на Arduino для школы"></div>
+        <div class="field"><label for="description">Описание</label><textarea id="description" rows="5" required placeholder="Что делаете, зачем, что уже готово"></textarea></div>
+        <div class="field"><label for="stage">Стадия</label><select id="stage"></select></div>
+        <div class="field"><label for="needs">Нужны ресурсы и компетенции</label><input id="needs" placeholder="паяльная станция, схемотехника, 3D-печать"><span class="hint">Через запятую</span></div>
+        <div id="alert" hidden></div>
+        <button class="btn accent" type="submit" id="submit">Опубликовать</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Научход</b> — бесплатный веб-сервис для школьников и студентов.</div>
+    <div>Социальный заказчик: кафедры и лаборатории МАИ, Добро.Центр МАИ.</div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/project-new.js"></script>
+</body>
+</html>

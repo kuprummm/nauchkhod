@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Профиль · Научход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Научход — на главную">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21 L15 8 L21 21" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+      Научход
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="labs.html" data-pages="labs.html lab.html lab-new.html org.html">Лаборатории</a>
+      <a href="mentors.html" data-pages="mentors.html chats.html chat.html">Наставники</a>
+      <a href="projects.html" data-pages="projects.html project.html project-new.html">Проекты</a>
+      <a href="credit.html" data-pages="credit.html">Социальный зачёт</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head">
+    <div class="row" style="gap:18px;align-items:center">
+      <div class="ava big" id="ava" aria-hidden="true"></div>
+      <div>
+        <div class="eyebrow" id="role">Профиль</div>
+        <h1 style="margin-top:6px" id="name">Загрузка…</h1>
+        <p id="facts"></p>
+      </div>
+    </div>
+    <a class="btn ghost" id="editLink" href="profile.html" hidden>Редактировать профиль</a>
+  </div>
+  <div class="wrap section two-col">
+    <div class="stack">
+      <div class="sheet stack" id="statsBox">
+        <h2>Статистика визитов в лаборатории</h2>
+        <p class="small muted">Итоги визитов отмечают организации, которым принадлежат лаборатории.</p>
+        <div id="stats"></div>
+      </div>
+      <div class="sheet stack" id="visitsBox" hidden>
+        <h2>Последние визиты</h2>
+        <div class="tbl"><table><thead><tr><th>Дата</th><th>Лаборатория</th><th>Итог</th></tr></thead><tbody id="visits"></tbody></table></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="sheet stack" id="aboutBox">
+        <h2>О себе</h2>
+        <dl class="facts" id="details"></dl>
+      </div>
+      <div class="sheet stack" id="achievementsBox" hidden><h2>Достижения</h2><ul class="achievement-list" id="achievements"></ul></div>
+      <div class="sheet stack" id="extraBox" hidden></div>
+      <div class="sheet stack" id="projectsBox" hidden>
+        <h2>Проекты</h2>
+        <div class="stack" id="projects"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Научход</b> — бесплатный веб-сервис для школьников и студентов.</div>
+    <div>Социальный заказчик: кафедры и лаборатории МАИ, Добро.Центр МАИ.</div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/user.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новая лаборатория · Научход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Научход — на главную">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21 L15 8 L21 21" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+      Научход
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="labs.html" data-pages="labs.html lab.html lab-new.html org.html">Лаборатории</a>
+      <a href="mentors.html" data-pages="mentors.html chats.html chat.html">Наставники</a>
+      <a href="projects.html" data-pages="projects.html project.html project-new.html">Проекты</a>
+      <a href="credit.html" data-pages="credit.html">Социальный зачёт</a>
+    </nav>
+    <div class="account" id="account"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap narrow" style="max-width:720px;padding-block:36px">
+    <a class="small muted" href="org.html">← Мои лаборатории</a>
+    <div class="sheet" style="margin-top:12px">
+      <div class="eyebrow">LabSharing · Для организаций</div>
+      <h1 style="margin:6px 0 18px">Новая лаборатория</h1>
+      <form class="form" id="form" novalidate>
+        <div class="field"><label for="name">Название</label><input id="name" required maxlength="150" placeholder="Лаборатория микроэлектроники"></div>
+        <div class="field"><label for="org">Организация или подразделение</label><input id="org" maxlength="150" placeholder="Кафедра, СКБ, компания"><span class="hint">Если не заполнить, подставится название вашего аккаунта</span></div>
+        <div class="field"><label for="address">Адрес лаборатории</label><input id="address" required minlength="5" maxlength="300" placeholder="Город, улица, дом, корпус"></div>
+        <div class="row">
+          <div class="field" style="flex:2 1 220px"><label for="direction">Направление</label><select id="direction"></select></div>
+          <div class="field" style="flex:1 1 140px"><label for="price">Цена для организаций, ₽/ч</label><input id="price" type="number" min="0" max="100000" step="50" value="1000"></div>
+        </div>
+        <div class="field"><label for="description">Описание</label><textarea id="description" rows="2" placeholder="Какие исследования и эксперименты можно проводить"></textarea></div>
+        <div class="field"><label for="equipment">Оборудование</label><textarea id="equipment" rows="4" placeholder="Осциллограф цифровой | 4 канала, 200 МГц&#10;Паяльная станция | до 480 °C"></textarea><span class="hint">Каждый прибор с новой строки. Характеристики — после знака |</span></div>
+        <div class="field"><label for="safety">Правила техники безопасности</label><textarea id="safety" rows="3" placeholder="Работать только в защитных очках&#10;Вход только в закрытой обуви"></textarea><span class="hint">Каждое правило с новой строки</span></div>
+        <p class="small muted">Школьники, студенты и наставники бронируют бесплатно по социальной квоте. Цена действует только для организаций.</p>
+        <div id="alert" hidden></div>
+        <button class="btn accent" type="submit" id="submit">Добавить лабораторию</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">Научход</b> — бесплатный веб-сервис для школьников и студентов.</div>
+    <div>Социальный заказчик: кафедры и лаборатории МАИ, Добро.Центр МАИ.</div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/lab-new.js"></script>
+</body>
+</html>
